@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GI值查詢與分析系統</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gi-bar { transition: width 0.5s ease-in-out; }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 md:p-8">
+
+    <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md p-6">
+        <h1 class="text-2xl font-bold mb-4">食物 GI 值查詢系統</h1>
+        
+        <!-- 查詢輸入 -->
+        <div class="flex gap-2 mb-6">
+            <input type="text" id="foodInput" placeholder="請輸入食物名稱 (例如: 白飯, 燕麥)" class="flex-1 border rounded-lg p-2">
+            <button onclick="searchGI()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">查詢</button>
+        </div>
+
+        <!-- 結果顯示 -->
+        <div id="resultArea" class="hidden mb-8 p-4 bg-gray-50 rounded-lg">
+            <h2 id="foodName" class="text-xl font-semibold"></h2>
+            <p id="giValue" class="text-3xl font-bold text-blue-600 my-2"></p>
+            <p id="giCategory" class="font-medium"></p>
+        </div>
+
+        <!-- GI 標準說明 (SVG) -->
+        <h2 class="text-xl font-bold mb-4">GI 值分類標準</h2>
+        <svg width="100%" height="150" viewBox="0 0 600 150" class="border rounded-lg bg-white">
+            <!-- Low GI -->
+            <rect x="50" y="50" width="150" height="40" fill="#22c55e" rx="5" />
+            <text x="125" y="75" fill="white" font-size="14" text-anchor="middle" dominant-baseline="middle">低 GI (≤ 55)</text>
+            
+            <!-- Mid GI -->
+            <rect x="225" y="50" width="150" height="40" fill="#eab308" rx="5" />
+            <text x="300" y="75" fill="white" font-size="14" text-anchor="middle" dominant-baseline="middle">中 GI (56-69)</text>
+            
+            <!-- High GI -->
+            <rect x="400" y="50" width="150" height="40" fill="#ef4444" rx="5" />
+            <text x="475" y="75" fill="white" font-size="14" text-anchor="middle" dominant-baseline="middle">高 GI (≥ 70)</text>
+        </svg>
+    </div>
+
+    <script>
+        const giDatabase = {
+            "白飯": 88, "燕麥": 55, "蘋果": 36, "西瓜": 72, "糙米": 50, "全麥麵包": 69, "薯仔": 85, "西蘭花": 15
+        };
+
+        function searchGI() {
+            const input = document.getElementById('foodInput').value.trim();
+            const resultArea = document.getElementById('resultArea');
+            const foodName = document.getElementById('foodName');
+            const giValue = document.getElementById('giValue');
+            const giCategory = document.getElementById('giCategory');
+
+            if (giDatabase[input]) {
+                const val = giDatabase[input];
+                let cat = "";
+                let color = "";
+
+                if (val <= 55) { cat = "低 GI 食物"; color = "text-green-600"; }
+                else if (val <= 69) { cat = "中 GI 食物"; color = "text-yellow-600"; }
+                else { cat = "高 GI 食物"; color = "text-red-600"; }
+
+                foodName.innerText = input;
+                giValue.innerText = `GI 值: ${val}`;
+                giValue.className = `text-3xl font-bold ${color} my-2`;
+                giCategory.innerText = cat;
+                resultArea.classList.remove('hidden');
+            } else {
+                alert("未找到該食物資訊，請嘗試輸入：白飯、燕麥、蘋果、西瓜、糙米、全麥麵包、薯仔、西蘭花。");
+            }
+        }
+    </script>
+</body>
+</html>
